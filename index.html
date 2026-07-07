@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorry 💔</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background: #ffe6e6;
+    }
+    h1 {
+      font-size: 28px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+    #noBtn {
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+<h1 id="text">Will you accept my apology? 🥺</h1>
+
+<button onclick="yesClicked()">Yes ❤️</button>
+<button id="noBtn" onclick="noClicked()">No 💔</button>
+
+<script>
+  let noCount = 0;
+  const messages = [
+    "plss 🥺",
+    "plsss bby 😭",
+    "pllsss meri jaan 💔",
+    "last chance meri bby 😭"
+  ];
+
+  function yesClicked() {
+    document.body.innerHTML = "<h1>Yayyy ❤️ Thank you!! 🥰</h1>";
+  }
+
+  function noClicked() {
+    noCount++;
+
+    if (noCount <= messages.length) {
+      document.getElementById("text").innerText = messages[noCount - 1];
+    }
+
+    if (noCount === messages.length) {
+      makeButtonRun();
+    }
+  }
+
+  function makeButtonRun() {
+    const btn = document.getElementById("noBtn");
+
+    document.addEventListener("mousemove", function(e) {
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight;
+
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    });
+  }
+</script>
+
+</body>
+</html>
